@@ -30,8 +30,6 @@ Lewis should:
 - Partner publicly tweets/shares once
 - Partner accepts $50 test credit (pending approval)
 
-## Do NOT Claim
+## Guardrail
 
-- Fingerprinting
-- Captcha solving
-- Guaranteed unblocking
+Do not promise guaranteed unblocking.
