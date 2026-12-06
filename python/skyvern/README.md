@@ -37,8 +37,8 @@ python main.py
 2. The script will output the relay configuration. Set up your local relay (e.g., using gost):
 
 ```bash
-# Example with gost
-gost -L=:1080 -F=socks5://username:password@nexalayer-host:port
+# Example with gost (substitute the actual credentials printed by the script)
+gost -L=:1080 -F=socks5://[username]:[password]@[host]:[port]
 ```
 
 3. Configure your self-hosted Skyvern to use the local relay:

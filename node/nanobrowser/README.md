@@ -36,8 +36,8 @@ npm start
 2. The script will output the configuration. Set up your local SOCKS5 relay (e.g., using gost):
 
 ```bash
-# Example with gost
-gost -L=:1080 -F=socks5://username:password@nexalayer-host:port
+# Example with gost (substitute the actual credentials printed by the script)
+gost -L=:1080 -F=socks5://[username]:[password]@[host]:[port]
 ```
 
 3. Configure Nanobrowser to use the local relay (check the latest Nanobrowser docs for the current method):

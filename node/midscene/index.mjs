@@ -147,7 +147,8 @@ async function main() {
     const relayServer = `http://127.0.0.1:${relayPort}`;
 
     console.log(`Note: Configure a local relay at ${relayServer}`);
-    console.log(`      to authenticate to: socks5://${proxy.username}:***@${proxy.host}:${proxy.port}`);
+    console.log(`      Upstream: host=${proxy.host}, port=${proxy.port}, protocol=socks5`);
+    console.log(`      Credentials: username=${proxy.username}, password=<redacted>`);
     console.log("      See: https://docs.nexalayer.net/en/playwright");
 
     // Launch browser with proxy

@@ -148,7 +148,8 @@ def main():
         relay_server = f"http://127.0.0.1:{relay_port}"
         
         print(f"Note: Configure a local relay at {relay_server}")
-        print(f"      to authenticate to: socks5://{proxy.get('username')}:***@{proxy.get('host')}:{proxy.get('port')}")
+        print(f"      Upstream: host={proxy.get('host')}, port={proxy.get('port')}, protocol=socks5")
+        print(f"      Credentials: username={proxy.get('username')}, password=<redacted>")
         print("      See: https://docs.nexalayer.net/en/browser-use")
         
         # Create Browser Use browser with proxy settings
