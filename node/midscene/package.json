@@ -1,0 +1,24 @@
+{
+  "name": "nexalayer-midscene-example",
+  "version": "1.0.0",
+  "description": "NexaLayer + Midscene.js example",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "keywords": [
+    "nexalayer",
+    "midscene",
+    "playwright",
+    "proxy",
+    "browser-automation"
+  ],
+  "author": "NexaLayer",
+  "license": "MIT",
+  "dependencies": {
+    "@midscene/web": "^1.0.0",
+    "playwright": "^1.40.0",
+    "dotenv": "^16.0.0"
+  }
+}

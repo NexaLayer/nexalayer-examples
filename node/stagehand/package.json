@@ -1,0 +1,22 @@
+{
+  "name": "nexalayer-stagehand-example",
+  "version": "1.0.0",
+  "description": "NexaLayer + Stagehand local browser example",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "keywords": [
+    "nexalayer",
+    "stagehand",
+    "proxy",
+    "browser-automation"
+  ],
+  "author": "NexaLayer",
+  "license": "MIT",
+  "dependencies": {
+    "@browserbasehq/stagehand": "^1.0.0",
+    "dotenv": "^16.0.0"
+  }
+}
