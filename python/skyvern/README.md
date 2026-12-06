@@ -34,12 +34,17 @@ export NEXALAYER_PRODUCT_NO="your-product-no"  # Optional, auto-picks first stat
 python main.py
 ```
 
-2. The script will output the relay configuration. Set up your local relay (e.g., using gost):
+2. The script will output the NexaLayer SOCKS5 host, port, username, and password. Set up a local relay (e.g., gost, dante) that:
+   - Listens on `127.0.0.1:1080` without authentication
+   - Forwards to the NexaLayer upstream with the provided credentials
 
 ```bash
-# Example with gost (substitute the actual credentials printed by the script)
-gost -L=:1080 -F=socks5://[username]:[password]@[host]:[port]
+# Example: gost relay configuration
+# Use the host, port, username, password from the script output
+gost -L=:1080 -F="socks5://UPSTREAM_WITH_CREDENTIALS"
 ```
+
+Refer to your relay tool's documentation for credential configuration syntax.
 
 3. Configure your self-hosted Skyvern to use the local relay:
 
