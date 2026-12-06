@@ -43,11 +43,9 @@ python main.py
 
 1. **Local Browser Use only**: This is for self-hosted Browser Use with your own browser, NOT for Browser Use Cloud's bundled proxy.
 
-2. **No captcha/fingerprint claims**: This example does not claim to solve captchas or provide advanced fingerprinting.
+2. **Health-aware rotation**: The example checks NexaLayer's `/health` endpoint after errors and only rotates when the API recommends it (`consider_rotate` or `rotate_now`).
 
-3. **Health-aware rotation**: The example checks NexaLayer's `/health` endpoint after errors and only rotates when the API recommends it (`consider_rotate` or `rotate_now`).
-
-4. **Budget caps**: Always set spending limits on your NexaLayer API key before creating sessions.
+3. **Budget caps**: Always set spending limits on your NexaLayer API key before creating sessions.
 
 ## References
 

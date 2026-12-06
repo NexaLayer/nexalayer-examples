@@ -33,7 +33,7 @@ Behavior I can document:
 - on 403/429, report the event and rotate only when the session health API recommends it;
 - always tear down the session.
 
-I am not proposing fingerprinting or captcha solving. If you tell me the preferred setting (extension config vs launch flag), I will match it.
+If you tell me the preferred setting (extension config vs launch flag), I will match it.
 
 Example: https://github.com/NexaLayer/nexalayer-examples/tree/main/node/nanobrowser
 ```
@@ -48,7 +48,7 @@ Hi [Name] — I put together a small working example that provisions a budget-ca
 
 https://github.com/NexaLayer/nexalayer-examples/tree/main/node/nanobrowser
 
-It does not claim fingerprinting or captcha solving. If it looks useful, I am happy to adapt it to Nanobrowser's current proxy configuration method (extension config, launch flags, etc.), and I can place a $50 test credit on an account for you to try it. No sales call — just want a design-partner sanity check.
+If it looks useful, I am happy to adapt it to Nanobrowser's current proxy configuration method (extension config, launch flags, etc.), and I can place a $50 test credit on an account for you to try it. No sales call — just want a design-partner sanity check.
 
 Lewis Min, NexaLayer — https://docs.nexalayer.net/
 ```

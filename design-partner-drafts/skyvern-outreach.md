@@ -33,7 +33,7 @@ Help **SELF-HOSTED/open-source Skyvern only**. Show how to inject external Sessi
 ```
 Skyvern Cloud already has proxy networks — this is not a pitch to replace that.
 
-For self-hosted Skyvern, I wrote a small helper that provisions a budget-capped proxy session and points the browser at a local relay, then rotates only when session health recommends it after 403/429. No captcha solving or fingerprint claims.
+For self-hosted Skyvern, I wrote a small helper that provisions a budget-capped proxy session and points the browser at a local relay, then rotates only when session health recommends it after 403/429.
 
 Example: https://github.com/NexaLayer/nexalayer-examples/tree/main/python/skyvern
 

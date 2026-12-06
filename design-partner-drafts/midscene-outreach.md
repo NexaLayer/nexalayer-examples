@@ -25,7 +25,7 @@ Midscene uses Playwright. Show Session + local relay + budget cap + health rotat
 
 **Body**:
 ```
-I have a short Playwright-compatible setup that Midscene can reuse: create a proxy session with a hard spend cap, attach it through a local relay, and rotate when health recommends it after 403/429. No fingerprint or captcha-solving claims.
+I have a short Playwright-compatible setup that Midscene can reuse: create a proxy session with a hard spend cap, attach it through a local relay, and rotate when health recommends it after 403/429.
 
 Example: https://github.com/NexaLayer/nexalayer-examples/tree/main/node/midscene
 
@@ -42,7 +42,7 @@ Hi [Name] — I put together a small working example that hooks a budget-capped 
 
 https://github.com/NexaLayer/nexalayer-examples/tree/main/node/midscene
 
-It works with Midscene's Playwright runtime, and it does not claim fingerprinting or captcha solving. If it looks useful, I am happy to turn it into a docs snippet, and I can place a $50 test credit on an account for you to try it. No sales call — just want a design-partner sanity check.
+It works with Midscene's Playwright runtime. If it looks useful, I am happy to turn it into a docs snippet, and I can place a $50 test credit on an account for you to try it. No sales call — just want a design-partner sanity check.
 
 Lewis Min, NexaLayer — https://docs.nexalayer.net/en/playwright
 ```

@@ -58,11 +58,9 @@ See the official documentation for similar patterns:
 
 1. **Custom integration**: Nanobrowser's proxy configuration method depends on its current version. Check the repository for the latest API.
 
-2. **No captcha/fingerprint claims**: This example does not claim to solve captchas or provide advanced fingerprinting.
+2. **Health-aware rotation**: The example checks NexaLayer's `/health` endpoint after errors and only rotates when the API recommends it (`consider_rotate` or `rotate_now`).
 
-3. **Health-aware rotation**: The example checks NexaLayer's `/health` endpoint after errors and only rotates when the API recommends it (`consider_rotate` or `rotate_now`).
-
-4. **Budget caps**: Always set spending limits on your NexaLayer API key before creating sessions.
+3. **Budget caps**: Always set spending limits on your NexaLayer API key before creating sessions.
 
 ## Reporting Events
 

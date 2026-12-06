@@ -51,7 +51,7 @@ Hi [Name] — I put together a small working example that hooks a budget-capped 
 
 https://github.com/NexaLayer/nexalayer-examples/tree/main/node/stagehand
 
-It is meant for local use (env: "LOCAL"), and it does not claim fingerprinting or captcha solving. If it looks useful, I am happy to turn it into a docs PR (or discuss on Discord first per your README), and I can place a $50 test credit on an account for you to try it. No sales call — just want a design-partner sanity check.
+It is meant for local use (env: "LOCAL"). If it looks useful, I am happy to turn it into a docs PR (or discuss on Discord first per your README), and I can place a $50 test credit on an account for you to try it. No sales call — just want a design-partner sanity check.
 
 Lewis Min, NexaLayer — https://docs.nexalayer.net/
 ```

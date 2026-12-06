@@ -38,7 +38,7 @@ These examples demonstrate:
 - Local SOCKS5 relay setup for authenticated proxies
 - Complete cleanup patterns
 
-**Important**: These examples target local/self-hosted deployments only, not cloud-hosted versions. They do not claim fingerprinting or captcha solving capabilities.
+**Important**: These examples target local/self-hosted deployments only, not cloud-hosted versions.
 
 ## Safety and billing
 

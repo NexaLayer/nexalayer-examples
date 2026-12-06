@@ -37,7 +37,7 @@ Hi — I wrote a small, copy-pasteable example for local Browser Use that:
 3. reports 403/429-style events and rotates only when session health recommends it;
 4. tears the session down in cleanup.
 
-It does not claim fingerprinting or captcha solving. Happy to adapt the snippet to your current constructor names if you want it under examples/ or the proxy docs. 
+Happy to adapt the snippet to your current constructor names if you want it under examples/ or the proxy docs. 
 
 Repo: https://github.com/NexaLayer/nexalayer-examples/tree/main/python/browser-use
 ```
@@ -52,7 +52,7 @@ Hi [Name] — I put together a small working example that hooks a budget-capped 
 
 https://github.com/NexaLayer/nexalayer-examples/tree/main/python/browser-use
 
-It is meant for local / self-hosted use, and it does not claim fingerprinting or captcha solving. If it looks useful, I am happy to turn it into a docs PR, and I can place a $50 test credit on an account for you to try it. No sales call — just want a design-partner sanity check.
+It is meant for local / self-hosted use. If it looks useful, I am happy to turn it into a docs PR, and I can place a $50 test credit on an account for you to try it. No sales call — just want a design-partner sanity check.
 
 Lewis Min, NexaLayer — https://docs.nexalayer.net/en/browser-use
 ```
