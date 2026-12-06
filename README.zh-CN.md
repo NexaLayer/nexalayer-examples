@@ -15,6 +15,27 @@
 | 诊断代理问题 | [Telemetry + Health](./playwright/telemetry-health) | 技术团队 |
 | 复现性能数据 | [Benchmark harness](./playwright/benchmark-harness) | 评测者与技术采购方 |
 
+## 设计伙伴示例
+
+浏览器自动化框架和 AI Agent 集成示例：
+
+| 框架 | 示例 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| Browser Use | [Browser Use + NexaLayer](./python/browser-use) | Python | 仅本地/开源版本 |
+| Stagehand | [Stagehand + NexaLayer](./node/stagehand) | Node.js | 仅 LOCAL 环境 |
+| Skyvern | [Skyvern + NexaLayer](./python/skyvern) | Python | 仅自托管版本 |
+| Midscene.js | [Midscene + NexaLayer](./node/midscene) | Node.js | 基于 Playwright |
+| Nanobrowser | [Nanobrowser + NexaLayer](./node/nanobrowser) | Node.js | 本地浏览器 Agent |
+
+这些示例展示：
+- 带硬性预算上限的代理会话
+- 按健康建议轮换（仅在 API 推荐时轮换）
+- 正确上报错误（403/429 事件）
+- 本地 SOCKS5 中继配置（用于认证代理）
+- 完整的清理模式
+
+**重要**：这些示例仅针对本地/自托管部署，不适用于云托管版本。不声称指纹伪装或验证码破解能力。
+
 ## 重要说明
 
 - 创建 Session 可能产生真实费用。

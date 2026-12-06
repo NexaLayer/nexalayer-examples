@@ -19,6 +19,27 @@ NexaLayer provides hosted network Sessions for Playwright, Puppeteer, Browser Us
 | Diagnose proxy issues | [Telemetry + Health](./playwright/telemetry-health) | Technical teams |
 | Reproduce performance claims | [Benchmark harness](./playwright/benchmark-harness) | Reviewers and technical buyers |
 
+## Design Partner Examples
+
+Integration examples for browser automation frameworks and AI agents:
+
+| Framework | Example | Type | Notes |
+| --- | --- | --- | --- |
+| Browser Use | [Browser Use + NexaLayer](./python/browser-use) | Python | Local/open-source only |
+| Stagehand | [Stagehand + NexaLayer](./node/stagehand) | Node.js | LOCAL env only |
+| Skyvern | [Skyvern + NexaLayer](./python/skyvern) | Python | Self-hosted only |
+| Midscene.js | [Midscene + NexaLayer](./node/midscene) | Node.js | Playwright-based |
+| Nanobrowser | [Nanobrowser + NexaLayer](./node/nanobrowser) | Node.js | Local browser agent |
+
+These examples demonstrate:
+- Budget-capped proxy sessions with hard spending limits
+- Health-aware rotation (rotate only when API recommends)
+- Proper error reporting (403/429 events)
+- Local SOCKS5 relay setup for authenticated proxies
+- Complete cleanup patterns
+
+**Important**: These examples target local/self-hosted deployments only, not cloud-hosted versions. They do not claim fingerprinting or captcha solving capabilities.
+
 ## Safety and billing
 
 - Examples that create Sessions may create real paid resources.

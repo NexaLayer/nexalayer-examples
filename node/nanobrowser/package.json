@@ -1,0 +1,21 @@
+{
+  "name": "nexalayer-nanobrowser-example",
+  "version": "1.0.0",
+  "description": "NexaLayer + Nanobrowser example",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "keywords": [
+    "nexalayer",
+    "nanobrowser",
+    "proxy",
+    "browser-automation"
+  ],
+  "author": "NexaLayer",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.0.0"
+  }
+}
