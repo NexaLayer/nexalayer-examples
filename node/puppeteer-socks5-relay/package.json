@@ -1,0 +1,26 @@
+{
+  "name": "nexalayer-puppeteer-socks5-relay-example",
+  "version": "1.0.0",
+  "description": "Puppeteer proxy server with NexaLayer SOCKS5 sessions via a local 127.0.0.1 relay and createBrowserContext isolation",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "keywords": [
+    "nexalayer",
+    "puppeteer",
+    "puppeteer-proxy",
+    "socks5",
+    "proxy-server",
+    "proxy-chain",
+    "browser-automation"
+  ],
+  "author": "NexaLayer",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "proxy-chain": "^2.5.0",
+    "puppeteer": "^24.0.0"
+  }
+}

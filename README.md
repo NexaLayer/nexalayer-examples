@@ -4,7 +4,7 @@ Runnable examples for NexaLayer managed network sessions.
 
 **Keep using proxies. Stop managing them.**
 
-NexaLayer provides hosted network Sessions for Playwright, Puppeteer, Browser Use, AI agents, and automation scripts. These examples show how to query products, create Sessions, use `proxy.full_url`, report telemetry, read health, and clean up resources.
+NexaLayer provides hosted network Sessions for Playwright, Puppeteer, Browser Use, Stagehand, Rebrowser, Camoufox, AI agents, and automation scripts. These examples show how to query products, check budgets, create Sessions, connect authenticated SOCKS5 proxies safely, report telemetry, read health, and clean up resources.
 
 中文入口: [README.zh-CN.md](./README.zh-CN.md)
 
@@ -14,6 +14,9 @@ NexaLayer provides hosted network Sessions for Playwright, Puppeteer, Browser Us
 | --- | --- | --- |
 | First API call | [Python Quick Start](./python/quickstart) | Everyone |
 | Playwright | [Playwright basic session](./playwright/basic-session) | Browser automation |
+| Puppeteer SOCKS5 | [Puppeteer proxy server + local relay](./node/puppeteer-socks5-relay) | `--proxy-server` & `createBrowserContext` isolation |
+| Rebrowser | [Rebrowser (`rebrowser-playwright`) + relay](./node/rebrowser) | Chromium SOCKS5 relay + locale/timezone |
+| Camoufox | [Camoufox native RFC 1929 / persistent relay](./python/camoufox) | Firefox SOCKS5 + `persistent_context` workaround |
 | Dynamic proxy script | [Dynamic Session](./python/dynamic-session) | Data access and short-lived jobs |
 | Fixed network identity | [Static Session](./python/static-session) | Compliant long-running tasks |
 | Diagnose proxy issues | [Telemetry + Health](./playwright/telemetry-health) | Technical teams |
@@ -58,6 +61,10 @@ These examples demonstrate:
 
 ## Documentation
 
+- Homepage: https://www.nexalayer.net/
+- For AI Agents & MCP (`npx -y @nexalayer/mcp`): https://www.nexalayer.net/agents/ · https://docs.nexalayer.net/en/mcp
+- English Quickstart: https://docs.nexalayer.net/en/quickstart
 - Chinese Quick Start: https://docs.nexalayer.net/zh/quick-start
-- English Quick Start: https://docs.nexalayer.net/en/quick-start
+- Browser Guides: [Playwright](https://docs.nexalayer.net/en/playwright) · [Puppeteer](https://docs.nexalayer.net/en/puppeteer) · [Browser Use](https://docs.nexalayer.net/en/browser-use) · [Stagehand](https://docs.nexalayer.net/en/stagehand) · [Rebrowser](https://docs.nexalayer.net/en/rebrowser) · [Camoufox](https://docs.nexalayer.net/en/camoufox)
+- Proxy Spend Caps: https://docs.nexalayer.net/en/budgets · https://docs.nexalayer.net/en/browser-agent-spend-cap
 - API Reference: https://docs.nexalayer.net/api-reference/openapi
