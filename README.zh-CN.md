@@ -10,6 +10,9 @@
 | --- | --- | --- |
 | 第一次调用 | [Python Quick Start](./python/quickstart) | 所有人 |
 | Playwright | [Playwright 中文 Demo](./playwright/basic-session) | 浏览器自动化 |
+| Puppeteer SOCKS5 | [Puppeteer 代理 + 本地 relay](./node/puppeteer-socks5-relay) | `--proxy-server` 与 `createBrowserContext` 隔离 |
+| Rebrowser | [Rebrowser (`rebrowser-playwright`) + relay](./node/rebrowser) | Chromium SOCKS5 relay + 地区/时区对齐 |
+| Camoufox | [Camoufox 原生 RFC 1929 / persistent relay](./python/camoufox) | Firefox SOCKS5 与 `persistent_context` 排查 |
 | 动态代理脚本 | [Dynamic Session](./python/dynamic-session) | 数据采集与短周期任务 |
 | 固定网络身份 | [Static Session](./python/static-session) | 合规长期任务 |
 | 诊断代理问题 | [Telemetry + Health](./playwright/telemetry-health) | 技术团队 |

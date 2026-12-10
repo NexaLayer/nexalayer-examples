@@ -1,0 +1,26 @@
+{
+  "name": "nexalayer-rebrowser-example",
+  "version": "1.0.0",
+  "description": "Rebrowser (rebrowser-playwright) proxy setup with NexaLayer SOCKS5 sessions via a local 127.0.0.1 relay",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "keywords": [
+    "nexalayer",
+    "rebrowser",
+    "rebrowser-playwright",
+    "playwright",
+    "socks5",
+    "proxy",
+    "browser-automation"
+  ],
+  "author": "NexaLayer",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "proxy-chain": "^2.5.0",
+    "rebrowser-playwright": "^1.50.0"
+  }
+}

@@ -45,7 +45,10 @@ const exampleDirs = [
   "python/quickstart",
   "python/dynamic-session",
   "python/static-session",
+  "python/camoufox",
   "node/quickstart",
+  "node/puppeteer-socks5-relay",
+  "node/rebrowser",
 ];
 for (const dir of exampleDirs) {
   if (!fs.existsSync(path.join(root, dir, ".env.example"))) {
