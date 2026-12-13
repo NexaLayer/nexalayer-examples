@@ -46,7 +46,7 @@ These examples demonstrate:
 ## Safety and billing
 
 - Examples that create Sessions may create real paid resources.
-- Request an API Key with a new email to receive the small one-time trial credit automatically; no support request is required. Recharge for continued use. Use `provisioning_mode=existing` for resources already configured by support.
+- Eligible new accounts may receive up to $1 in trial credit, subject to availability. Check your balance before ordering. Sign up at https://www.nexalayer.net/. Trial sessions use Dynamic Proxy Pool 2 (`dynamic_2`), up to 0.2 GB per session; example defaults keep larger quantities so funded accounts can run them as-is. Recharge for continued use. Use `provisioning_mode=existing` for resources already configured by support.
 - Every Session example includes timeout handling and `finally` cleanup.
 - Do not use these examples to violate target website terms or applicable law.
 - Never commit `.env`, API keys, proxy credentials, cookies, or account passwords.
