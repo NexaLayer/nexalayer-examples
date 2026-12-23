@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { Server } from "proxy-chain";
 import { chromium } from "playwright";
 
 const BASE_URL = process.env.NEXALAYER_BASE_URL ?? "https://api.nexalayer.net/v1";
@@ -23,12 +24,14 @@ async function api(method, path, body, headers = {}) {
   if (body !== undefined) requestHeaders["Content-Type"] = "application/json";
   const res = await fetch(`${BASE_URL}${path}`, {
     method,
+    signal: AbortSignal.timeout(15000),
+    redirect: "error",
     headers: requestHeaders,
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.success === false) {
-    throw new Error(JSON.stringify(json.error ?? json));
+    throw new Error(`API request failed (HTTP ${res.status})`);
   }
   return json.data ?? json;
 }
@@ -46,22 +49,27 @@ async function waitForActive(sessionId) {
     const session = await api("GET", `/sessions/${sessionId}`);
     if (session.status === "active") return session;
     if (session.status === "failed" || session.status === "error") {
-      throw new Error(`Session failed: ${JSON.stringify(session)}`);
+      throw new Error("Session failed");
     }
     await sleep(2000);
   }
   throw new Error("Session did not become active within 120s");
 }
 
-function toPlaywrightProxy(proxy) {
-  if (!proxy?.host || !proxy?.port) throw new Error("Session proxy missing host/port");
-  return {
-    server: `${proxy.protocol ?? "socks5"}://${proxy.host}:${proxy.port}`,
-    username: proxy.username,
-    password: proxy.password,
-  };
+function makeRelay(proxy) {
+  if (proxy?.protocol !== "socks5" || !proxy.host || !proxy.port ||
+      !proxy.username || !proxy.password) throw new Error("Missing SOCKS5 credentials");
+  const host = proxy.host.includes(":") ? `[${proxy.host}]` : proxy.host;
+  const upstream = new URL(`socks5h://${host}:${proxy.port}`);
+  upstream.username = proxy.username;
+  upstream.password = proxy.password;
+  return new Server({
+    host: "127.0.0.1", port: 0,
+    prepareRequestFunction: () => ({ upstreamProxyUrl: upstream.href }),
+  });
 }
 
+let relay;
 let sessionId;
 let browser;
 let event = {
@@ -86,14 +94,16 @@ try {
     { "Idempotency-Key": `playwright-${Date.now()}` },
   );
   sessionId = created.session_id;
-  console.log("session_id:", sessionId);
+  if (!sessionId) throw new Error("No session ID returned");
 
-  const session = await waitForActive(sessionId);
-  console.log("proxy.full_url available:", Boolean(session.proxy?.full_url));
+  await waitForActive(sessionId);
+  const session = await api("GET", `/sessions/${sessionId}?include_credentials=true`);
+  relay = makeRelay(session.proxy);
+  await relay.listen();
 
   browser = await chromium.launch({
     headless: true,
-    proxy: toPlaywrightProxy(session.proxy),
+    proxy: { server: `http://127.0.0.1:${relay.port}` },
   });
   const page = await browser.newPage();
   const response = await page.goto(TARGET_URL, {
@@ -102,7 +112,7 @@ try {
   });
   event.status_code = response?.status() ?? 0;
   event.event_type = response?.ok() ? "success" : "http_error";
-  console.log(await page.textContent("body"));
+  console.log("Page HTTP status:", event.status_code);
 } catch (error) {
   event = {
     event_type: String(error?.message ?? error).toLowerCase().includes("timeout")
@@ -111,9 +121,12 @@ try {
     status_code: 0,
     target_host: new URL(TARGET_URL).hostname,
   };
-  throw error;
+  const message = error.message ?? "";
+  if (/^API request failed|^Missing SOCKS5|^Session failed|^Session did not/.test(message)) throw error;
+  throw new Error("Session run failed. Check Chromium installation, relay and target access.");
 } finally {
   await browser?.close().catch(() => {});
+  await relay?.close(true).catch(() => {});
   if (sessionId) {
     try {
       await api("POST", `/sessions/${sessionId}/report-event`, event);
@@ -122,13 +135,13 @@ try {
     }
     try {
       const health = await api("GET", `/sessions/${sessionId}/health`);
-      console.log("health:", health);
+      console.log("Health received:", Boolean(health));
     } catch (error) {
       console.error("health query failed:", error.message);
     }
     try {
       const terminated = await api("DELETE", `/sessions/${sessionId}`);
-      console.log("terminated:", terminated.session_id ?? sessionId);
+      console.log("Session terminated:", Boolean(terminated));
     } catch (error) {
       console.error("terminate failed:", error.message);
       throw error;
